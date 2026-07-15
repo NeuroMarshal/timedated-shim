@@ -1,0 +1,19 @@
+[package]
+name = "timedated-shim"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+description = "Portable org.freedesktop.timedate1 service for non-systemd Linux"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/NeuroMarshal/timedated-shim"
+readme = "README.md"
+
+[dependencies]
+libc = "0.2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync"] }
+zbus = { version = "5.17", default-features = false, features = ["tokio"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

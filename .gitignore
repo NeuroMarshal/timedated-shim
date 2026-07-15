@@ -1,0 +1,21 @@
+# Rust
+/target/
+
+# makepkg
+/packaging/artix/pkg/
+/packaging/artix/src/
+/packaging/artix/*.pkg.tar.*
+/packaging/artix/.SRCINFO
+
+# Editors and local tooling
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local reports and crash dumps
+*.log
+core
+core.*

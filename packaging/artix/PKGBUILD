@@ -1,0 +1,38 @@
+pkgname=timedated-shim
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Portable org.freedesktop.timedate1 service for non-systemd Linux'
+arch=('x86_64')
+url='https://github.com/NeuroMarshal/timedated-shim'
+license=('GPL-3.0-or-later')
+makedepends=('cargo')
+depends=('dbus' 'gcc-libs' 'glibc' 'polkit' 'procps-ng' 'tzdata' 'util-linux')
+provides=('timedated')
+conflicts=('openrc-settingsd')
+install=timedated-shim.install
+
+build() {
+  cd "$startdir/../.."
+  CARGO_TARGET_DIR="$srcdir/target" cargo build --release --locked
+}
+
+check() {
+  cd "$startdir/../.."
+  CARGO_TARGET_DIR="$srcdir/target" cargo test --locked
+}
+
+package() {
+  local project="$startdir/../.."
+  install -Dm755 "$srcdir/target/release/timedated-shim" \
+    "$pkgdir/usr/lib/timedated-shim"
+  install -Dm644 "$project/data/org.freedesktop.timedate1.service" \
+    "$pkgdir/usr/share/dbus-1/system-services/org.freedesktop.timedate1.service"
+  install -Dm644 "$project/data/org.freedesktop.timedate1.conf" \
+    "$pkgdir/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf"
+  install -Dm644 "$project/data/org.freedesktop.timedate1.policy" \
+    "$pkgdir/usr/share/polkit-1/actions/org.freedesktop.timedate1.policy"
+  install -Dm644 "$project/LICENSE" \
+    "$pkgdir/usr/share/licenses/timedated-shim/LICENSE"
+  install -Dm644 "$project/README.md" \
+    "$pkgdir/usr/share/doc/timedated-shim/README.md"
+}

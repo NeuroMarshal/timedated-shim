@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.timedate1
+Exec=/usr/lib/timedated-shim
+User=root
